@@ -1,0 +1,31 @@
+# BSTNNX 8.3.1 compile config for model/a1000/maptrv2_decoder_part2-a1000/
+# Run from conversion/:  bstnnx_run --config configs/a1000/maptrv2_decoder_part2-a1000/mapping.yaml
+model_path: ./assets/maptrv2_decoder_part2/maptrv2_decoder_part2.onnx
+model_name: maptrv2_decoder_part2
+result_dir: ./work/model/MAPTRV2_A1000/output/decoder_part2
+device_engine: A1000B0
+license_free: true
+logging_level: INFO
+Quant:
+  inputs:
+  - name: onnx::Reshape_0
+    data_reader_method: random_data_reader
+    non_image_input: true
+  - name: onnx::Reshape_1
+    data_reader_method: random_data_reader
+    non_image_input: true
+  - name: input.17
+    data_reader_method: random_data_reader
+    non_image_input: true
+  - name: onnx::Add_3
+    data_reader_method: random_data_reader
+    non_image_input: true
+  size_limit: 5
+  accuracy_level: 2
+  quantization_method: weight_perchannel
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2

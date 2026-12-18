@@ -1,0 +1,22 @@
+# BSTNNX 8.3.1 compile config for model/c1200/maptrv2_backbone-c1200/
+# Run from conversion/:  bstnnx_run --config configs/c1200/maptrv2_backbone-c1200/mapping.yaml
+model_path: ./assets/maptrv2_backbone/maptrv2_backbone.onnx
+model_name: maptrv2_backbone
+result_dir: ./work/model/MAPTRV2_C1200/output/backbone
+device_engine: C1200
+license_free: true
+logging_level: INFO
+Quant:
+  inputs:
+  - name: input.1
+    data_reader_method: random_data_reader
+    non_image_input: true
+  size_limit: 5
+  accuracy_level: 2
+  quantization_method: weight_perchannel
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2
