@@ -1,6 +1,6 @@
 # MapTRv2 · `maptrv2_decoder_part2-c1200`
 
-Vectorized HD map construction · NX-5 (C1200) · BSTNNX `8.3.1-de1720ad` · model `maptrv2` · part 3 of 3 (`decoder_part2`)
+Vectorized HD map construction · NX-5000-D016-M · BSTNNX `8.3.1-de1720ad` · model `maptrv2` · part 3 of 3 (`decoder_part2`)
 
 Parts in execution order: [`maptrv2_backbone-c1200`](../../../benchmarks/c1200/maptrv2_backbone-c1200/mapping.md) → [`maptrv2_decoder_part1-c1200`](../../../benchmarks/c1200/maptrv2_decoder_part1-c1200/mapping.md) → **`maptrv2_decoder_part2-c1200`**
 
@@ -8,7 +8,7 @@ Parts in execution order: [`maptrv2_backbone-c1200`](../../../benchmarks/c1200/m
 
 | Item | Value |
 |---|---|
-| Board | Aura · NX-5 (C1200) |
+| Board | NX-5000-D016-M |
 | System | BST OS `V2.1.1_20261210-224245_391612`, kernel `6.1.64-rt17` |
 | Runtime | libbsnnrt `0.13.0`, bstnpu `0.2.3`, firmware `master-v8.0.0`, auto engine |
 | Tool | `tools/bench/bsnn_bench` (native C++17 build) |

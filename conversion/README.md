@@ -31,14 +31,14 @@ Paths in the scripts and configs are relative to `conversion/`; the export scrip
 
 ## Configs
 
-| Chip | Package | Config | Float model (`model_path`) | Shipped | Calibration input |
+| Platform | Package | Config | Float model (`model_path`) | Shipped | Calibration input |
 |-|-|-|-|-|-|
-| A1000 | `maptrv2_backbone-a1000` | [configs/a1000/maptrv2_backbone-a1000/mapping.yaml](configs/a1000/maptrv2_backbone-a1000/mapping.yaml) | `./assets/maptrv2_backbone/maptrv2_backbone.onnx` | yes | random |
-| A1000 | `maptrv2_decoder_part1-a1000` | [configs/a1000/maptrv2_decoder_part1-a1000/mapping.yaml](configs/a1000/maptrv2_decoder_part1-a1000/mapping.yaml) | `./assets/maptrv2_decoder_part1/maptrv2_decoder_part1.onnx` | yes | random |
-| A1000 | `maptrv2_decoder_part2-a1000` | [configs/a1000/maptrv2_decoder_part2-a1000/mapping.yaml](configs/a1000/maptrv2_decoder_part2-a1000/mapping.yaml) | `./assets/maptrv2_decoder_part2/maptrv2_decoder_part2.onnx` | yes | random |
-| C1200 | `maptrv2_backbone-c1200` | [configs/c1200/maptrv2_backbone-c1200/mapping.yaml](configs/c1200/maptrv2_backbone-c1200/mapping.yaml) | `./assets/maptrv2_backbone/maptrv2_backbone.onnx` | yes | random |
-| C1200 | `maptrv2_decoder_part1-c1200` | [configs/c1200/maptrv2_decoder_part1-c1200/mapping.yaml](configs/c1200/maptrv2_decoder_part1-c1200/mapping.yaml) | `./assets/maptrv2_decoder_part1/maptrv2_decoder_part1.onnx` | yes | random |
-| C1200 | `maptrv2_decoder_part2-c1200` | [configs/c1200/maptrv2_decoder_part2-c1200/mapping.yaml](configs/c1200/maptrv2_decoder_part2-c1200/mapping.yaml) | `./assets/maptrv2_decoder_part2/maptrv2_decoder_part2.onnx` | yes | random |
+| NX-3000-D008-M | `maptrv2_backbone-a1000` | [configs/a1000/maptrv2_backbone-a1000/mapping.yaml](configs/a1000/maptrv2_backbone-a1000/mapping.yaml) | `./assets/maptrv2_backbone/maptrv2_backbone.onnx` | yes | random |
+| NX-3000-D008-M | `maptrv2_decoder_part1-a1000` | [configs/a1000/maptrv2_decoder_part1-a1000/mapping.yaml](configs/a1000/maptrv2_decoder_part1-a1000/mapping.yaml) | `./assets/maptrv2_decoder_part1/maptrv2_decoder_part1.onnx` | yes | random |
+| NX-3000-D008-M | `maptrv2_decoder_part2-a1000` | [configs/a1000/maptrv2_decoder_part2-a1000/mapping.yaml](configs/a1000/maptrv2_decoder_part2-a1000/mapping.yaml) | `./assets/maptrv2_decoder_part2/maptrv2_decoder_part2.onnx` | yes | random |
+| NX-5000-D016-M | `maptrv2_backbone-c1200` | [configs/c1200/maptrv2_backbone-c1200/mapping.yaml](configs/c1200/maptrv2_backbone-c1200/mapping.yaml) | `./assets/maptrv2_backbone/maptrv2_backbone.onnx` | yes | random |
+| NX-5000-D016-M | `maptrv2_decoder_part1-c1200` | [configs/c1200/maptrv2_decoder_part1-c1200/mapping.yaml](configs/c1200/maptrv2_decoder_part1-c1200/mapping.yaml) | `./assets/maptrv2_decoder_part1/maptrv2_decoder_part1.onnx` | yes | random |
+| NX-5000-D016-M | `maptrv2_decoder_part2-c1200` | [configs/c1200/maptrv2_decoder_part2-c1200/mapping.yaml](configs/c1200/maptrv2_decoder_part2-c1200/mapping.yaml) | `./assets/maptrv2_decoder_part2/maptrv2_decoder_part2.onnx` | yes | random |
 
 ## Input format
 

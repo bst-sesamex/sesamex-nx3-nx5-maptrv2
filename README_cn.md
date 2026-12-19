@@ -2,9 +2,9 @@
 
 # MapTRv2
 
-适用平台为 NX-3（Kalos 开发板，A1000 芯片）和 NX-5（Aura 开发板，C1200 芯片）。
+适用平台为 **NX-3000-D008-M** 和 **NX-5000-D016-M**。
 
-MapTRv2 在线矢量化高精地图构建（ResNet-50，nuScenes 3 类），在 NPU 上按 backbone 与 decoder 分段部署。模型由 BSTNNX 8.3.1 为黑芝麻 NX-3（A1000）与 NX-5（C1200）编译；本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
+MapTRv2 在线矢量化高精地图构建（ResNet-50，nuScenes 3 类），在 NPU 上按 backbone 与 decoder 分段部署。模型由 BSTNNX 8.3.1 为这两个平台编译。本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
 
 ## 概述
 
@@ -26,7 +26,7 @@ MapTRv2 在线矢量化高精地图构建（ResNet-50，nuScenes 3 类），在 
 
 ## 支持的模型
 
-| 模型 | 任务 | 输入 | 段数 | NX-3（A1000）单次分段合计折算 FPS | NX-5（C1200）单次分段合计折算 FPS |
+| 模型 | 任务 | 输入 | 段数 | NX-3000-D008-M (FPS) | NX-5000-D016-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `maptrv2` | 矢量化高精地图构建 | 1x3x480x800 | 3 | 5.03 ([1](benchmarks/a1000/maptrv2_backbone-a1000/mapping.md) + [2](benchmarks/a1000/maptrv2_decoder_part1-a1000/mapping.md) + [3](benchmarks/a1000/maptrv2_decoder_part2-a1000/mapping.md)) | 8.71 ([1](benchmarks/c1200/maptrv2_backbone-c1200/mapping.md) + [2](benchmarks/c1200/maptrv2_decoder_part1-c1200/mapping.md) + [3](benchmarks/c1200/maptrv2_decoder_part2-c1200/mapping.md)) |
 
@@ -36,10 +36,10 @@ MapTRv2 在线矢量化高精地图构建（ResNet-50，nuScenes 3 类），在 
 
 ## 模型包
 
-| 芯片 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
+| 平台 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
 |-|-|-|-:|-|-|
-| A1000 | `maptrv2` | `maptrv2_backbone-a1000` → `maptrv2_decoder_part1-a1000` → `maptrv2_decoder_part2-a1000` | 46.3 MiB | [1](conversion/configs/a1000/maptrv2_backbone-a1000/mapping.yaml) [2](conversion/configs/a1000/maptrv2_decoder_part1-a1000/mapping.yaml) [3](conversion/configs/a1000/maptrv2_decoder_part2-a1000/mapping.yaml) | [1](benchmarks/a1000/maptrv2_backbone-a1000/mapping.md) [2](benchmarks/a1000/maptrv2_decoder_part1-a1000/mapping.md) [3](benchmarks/a1000/maptrv2_decoder_part2-a1000/mapping.md) |
-| C1200 | `maptrv2` | `maptrv2_backbone-c1200` → `maptrv2_decoder_part1-c1200` → `maptrv2_decoder_part2-c1200` | 38.3 MiB | [1](conversion/configs/c1200/maptrv2_backbone-c1200/mapping.yaml) [2](conversion/configs/c1200/maptrv2_decoder_part1-c1200/mapping.yaml) [3](conversion/configs/c1200/maptrv2_decoder_part2-c1200/mapping.yaml) | [1](benchmarks/c1200/maptrv2_backbone-c1200/mapping.md) [2](benchmarks/c1200/maptrv2_decoder_part1-c1200/mapping.md) [3](benchmarks/c1200/maptrv2_decoder_part2-c1200/mapping.md) |
+| NX-3000-D008-M | `maptrv2` | `maptrv2_backbone-a1000` → `maptrv2_decoder_part1-a1000` → `maptrv2_decoder_part2-a1000` | 46.3 MiB | [1](conversion/configs/a1000/maptrv2_backbone-a1000/mapping.yaml) [2](conversion/configs/a1000/maptrv2_decoder_part1-a1000/mapping.yaml) [3](conversion/configs/a1000/maptrv2_decoder_part2-a1000/mapping.yaml) | [1](benchmarks/a1000/maptrv2_backbone-a1000/mapping.md) [2](benchmarks/a1000/maptrv2_decoder_part1-a1000/mapping.md) [3](benchmarks/a1000/maptrv2_decoder_part2-a1000/mapping.md) |
+| NX-5000-D016-M | `maptrv2` | `maptrv2_backbone-c1200` → `maptrv2_decoder_part1-c1200` → `maptrv2_decoder_part2-c1200` | 38.3 MiB | [1](conversion/configs/c1200/maptrv2_backbone-c1200/mapping.yaml) [2](conversion/configs/c1200/maptrv2_decoder_part1-c1200/mapping.yaml) [3](conversion/configs/c1200/maptrv2_decoder_part2-c1200/mapping.yaml) | [1](benchmarks/c1200/maptrv2_backbone-c1200/mapping.md) [2](benchmarks/c1200/maptrv2_decoder_part1-c1200/mapping.md) [3](benchmarks/c1200/maptrv2_decoder_part2-c1200/mapping.md) |
 
 模型包在本仓库 `model/<芯片>/<包目录>/` 下，克隆后可直接在板端使用。执行 `sh tools/verify.sh --chip <芯片> <模型>` 按 `manifest.yaml` 校验每个文件的 SHA256。
 
@@ -71,7 +71,7 @@ sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
 ```bash
-# 板端，在仓库根目录执行（在 A1000 平台上使用 --chip a1000）
+# 板端，在仓库根目录执行（在 NX-3000-D008-M 平台上使用 --chip a1000）
 python3 tools/zoo.py list
 sh tools/verify.sh --chip c1200 maptrv2
 sh tools/run.sh maptrv2 --chip c1200

@@ -31,14 +31,14 @@ bstnnx_run --config configs/a1000/maptrv2_decoder_part1-a1000/mapping.yaml
 
 ## 编译配置
 
-| 芯片 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
+| 平台 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
 |-|-|-|-|-|-|
-| A1000 | `maptrv2_backbone-a1000` | [configs/a1000/maptrv2_backbone-a1000/mapping.yaml](configs/a1000/maptrv2_backbone-a1000/mapping.yaml) | `./assets/maptrv2_backbone/maptrv2_backbone.onnx` | 是 | 随机 |
-| A1000 | `maptrv2_decoder_part1-a1000` | [configs/a1000/maptrv2_decoder_part1-a1000/mapping.yaml](configs/a1000/maptrv2_decoder_part1-a1000/mapping.yaml) | `./assets/maptrv2_decoder_part1/maptrv2_decoder_part1.onnx` | 是 | 随机 |
-| A1000 | `maptrv2_decoder_part2-a1000` | [configs/a1000/maptrv2_decoder_part2-a1000/mapping.yaml](configs/a1000/maptrv2_decoder_part2-a1000/mapping.yaml) | `./assets/maptrv2_decoder_part2/maptrv2_decoder_part2.onnx` | 是 | 随机 |
-| C1200 | `maptrv2_backbone-c1200` | [configs/c1200/maptrv2_backbone-c1200/mapping.yaml](configs/c1200/maptrv2_backbone-c1200/mapping.yaml) | `./assets/maptrv2_backbone/maptrv2_backbone.onnx` | 是 | 随机 |
-| C1200 | `maptrv2_decoder_part1-c1200` | [configs/c1200/maptrv2_decoder_part1-c1200/mapping.yaml](configs/c1200/maptrv2_decoder_part1-c1200/mapping.yaml) | `./assets/maptrv2_decoder_part1/maptrv2_decoder_part1.onnx` | 是 | 随机 |
-| C1200 | `maptrv2_decoder_part2-c1200` | [configs/c1200/maptrv2_decoder_part2-c1200/mapping.yaml](configs/c1200/maptrv2_decoder_part2-c1200/mapping.yaml) | `./assets/maptrv2_decoder_part2/maptrv2_decoder_part2.onnx` | 是 | 随机 |
+| NX-3000-D008-M | `maptrv2_backbone-a1000` | [configs/a1000/maptrv2_backbone-a1000/mapping.yaml](configs/a1000/maptrv2_backbone-a1000/mapping.yaml) | `./assets/maptrv2_backbone/maptrv2_backbone.onnx` | 是 | 随机 |
+| NX-3000-D008-M | `maptrv2_decoder_part1-a1000` | [configs/a1000/maptrv2_decoder_part1-a1000/mapping.yaml](configs/a1000/maptrv2_decoder_part1-a1000/mapping.yaml) | `./assets/maptrv2_decoder_part1/maptrv2_decoder_part1.onnx` | 是 | 随机 |
+| NX-3000-D008-M | `maptrv2_decoder_part2-a1000` | [configs/a1000/maptrv2_decoder_part2-a1000/mapping.yaml](configs/a1000/maptrv2_decoder_part2-a1000/mapping.yaml) | `./assets/maptrv2_decoder_part2/maptrv2_decoder_part2.onnx` | 是 | 随机 |
+| NX-5000-D016-M | `maptrv2_backbone-c1200` | [configs/c1200/maptrv2_backbone-c1200/mapping.yaml](configs/c1200/maptrv2_backbone-c1200/mapping.yaml) | `./assets/maptrv2_backbone/maptrv2_backbone.onnx` | 是 | 随机 |
+| NX-5000-D016-M | `maptrv2_decoder_part1-c1200` | [configs/c1200/maptrv2_decoder_part1-c1200/mapping.yaml](configs/c1200/maptrv2_decoder_part1-c1200/mapping.yaml) | `./assets/maptrv2_decoder_part1/maptrv2_decoder_part1.onnx` | 是 | 随机 |
+| NX-5000-D016-M | `maptrv2_decoder_part2-c1200` | [configs/c1200/maptrv2_decoder_part2-c1200/mapping.yaml](configs/c1200/maptrv2_decoder_part2-c1200/mapping.yaml) | `./assets/maptrv2_decoder_part2/maptrv2_decoder_part2.onnx` | 是 | 随机 |
 
 ## 输入格式
 
